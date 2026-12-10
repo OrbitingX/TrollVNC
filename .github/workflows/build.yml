@@ -73,6 +73,7 @@ jobs:
     runs-on: macos-15
 
     strategy:
+    fail-fast: false
       matrix:
         scheme: ["default", "rootless", "roothide", "bootstrap"]
 
@@ -85,7 +86,7 @@ jobs:
           # Install xcbeautify for build output formatting
           # Install ldid for iOS code signing
           # Install 7zip for compression
-          brew install xcbeautify ldid-procursus p7zip make
+          brew install ldid-procursus p7zip make
 
       - name: Checkout roothide/theos
         uses: actions/checkout@v4
@@ -106,7 +107,9 @@ jobs:
       - name: Setup Xcode
         uses: maxim-lobanov/setup-xcode@v1
         with:
-          xcode-version: "16.2"
+          xcode-version: "16.4"
+  - name: Install iOS platform runtime
+  run: xcodebuild -downloadPlatform iOS
 
       - name: Generate Managed.plist (managed build)
         if: ${{ github.event_name == 'workflow_dispatch' && inputs.is_managed == true }}
