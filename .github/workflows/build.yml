@@ -73,7 +73,7 @@ jobs:
     runs-on: macos-15
 
     strategy:
-    fail-fast: false
+      fail-fast: false
       matrix:
         scheme: ["default", "rootless", "roothide", "bootstrap"]
 
